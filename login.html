@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><title>登录</title>
+<style>body{font-family:sans-serif;max-width:420px;margin:5rem auto;padding:0 1.5rem;}
+input{width:100%;padding:.5rem;margin:.4rem 0 1rem;box-sizing:border-box;}
+button{background:#1b1b1b;color:#fff;border:0;padding:.55rem 1.4rem;}
+.errorlist{color:#a33;font-size:.9rem;}</style></head>
+<body>
+<h1>登录</h1>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">登录</button>
+</form>
+</body></html>

@@ -1,0 +1,30 @@
+{% extends "blog/base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    article { margin:2.4rem 0; }
+    .head { border-bottom:1px solid #e6e6e6; padding-bottom:1rem; margin-bottom:2rem; }
+    h1 { font-size:1.5rem; margin:.2rem 0 .6rem; line-height:1.5; }
+    .meta { color:#6b6b6b; font-size:.9rem; }
+    .body { white-space:pre-line; font-size:1.05rem; }
+    .ops { margin-top:2.5rem; padding-top:1rem; border-top:1px solid #e6e6e6; font-size:.9rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<article>
+    <div class="head">
+        <h1>{{ post.title }}</h1>
+        <div class="meta">作者：{{ post.owner.username }} · 发布于 {{ post.date_added|date:"Y年m月d日 H:i" }}</div>
+    </div>
+    <div class="body">{{ post.text }}</div>
+
+    <div class="ops">
+        <a href="{% url 'index' %}">← 返回列表</a>
+        {% if user.is_authenticated and user == post.owner %}
+            · <a href="{% url 'post_edit' post.id %}">编辑这篇文章</a>
+        {% endif %}
+    </div>
+</article>
+{% endblock %}

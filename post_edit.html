@@ -1,0 +1,48 @@
+{% extends "blog/base.html" %}
+{% block title %}{% if is_edit %}编辑文章{% else %}写文章{% endif %}{% endblock %}
+
+{% block extra_css %}
+<style>
+    form { margin:2.4rem 0; }
+    .field { margin-bottom:1.6rem; }
+    label { display:block; font-size:.95rem; margin-bottom:.35rem; }
+    .form-control { width:100%; padding:.55rem .7rem; border:1px solid #ccc;
+                    font-family:inherit; font-size:1rem; background:#fff; }
+    .form-control:focus { outline:none; border-color:#1b1b1b; }
+    .help { color:#6b6b6b; font-size:.82rem; margin-top:.35rem; }
+    .errorlist { color:#a33; font-size:.85rem; margin:.3rem 0 0; padding-left:1.1rem; }
+    button { background:#1b1b1b; color:#fff; border:0; padding:.55rem 1.4rem;
+             font-size:.95rem; cursor:pointer; }
+    .tip { background:#f4f4f1; border-left:3px solid #999; padding:.7rem 1rem;
+           font-size:.88rem; color:#4a4a4a; margin-bottom:1.8rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1>{% if is_edit %}编辑文章{% else %}写文章{% endif %}</h1>
+
+{% if is_edit %}
+<div class="tip">
+    当前编辑的是《{{ post.title }}》。
+    保存后会<strong>更新这条已有记录</strong>（文章 ID 保持不变），不会新建。
+</div>
+{% else %}
+<div class="tip">
+    新文章的作者会自动绑定为当前登录用户：<strong>{{ user.username }}</strong>。
+</div>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    {% for field in form %}
+    <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {{ field.errors }}
+        <div class="help">{% if field.name == "text" %}换行将被原样保留。{% endif %}</div>
+    </div>
+    {% endfor %}
+    <button type="submit">{% if is_edit %}保存修改{% else %}发布{% endif %}</button>
+    <a href="{% url 'index' %}" style="margin-left:1rem;font-size:.9rem;">取消</a>
+</form>
+{% endblock %}
